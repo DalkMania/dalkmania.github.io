@@ -1,0 +1,51 @@
+---
+title: "Solo Ledger"
+technologies: ["React", "TypeScript", "TanStack", "Hono", "Drizzle ORM", "Turso", "Tailwind CSS", "Netlify"]
+description: "A local-first 1099 freelance invoicing and tax-reserve ledger with automated Google Docs PDF generation."
+image: "../../assets/images/solo-ledger-screenshot-1.jpg"
+githubUrl: "https://github.com/DalkMania/solo-ledger"
+liveUrl: ""
+---
+
+import Figure from "@/components/Figure.astro";
+import FirstImage from "@/assets/images/solo-ledger-screenshot-1.jpg";
+import SecondImage from "@/assets/images/solo-ledger-screenshot-2.jpg";
+import ThirdImage from "@/assets/images/solo-ledger-screenshot-3.jpg";
+
+SoloLedger is built for independent contractors who want instant visibility into billed vs. collected (cash-basis) 1099 income, deductible Schedule C expenses, IRS Form 1040-ES quarterly tax set-asides, and one-click invoice PDF generation using customizable Google Docs templates, without the overhead of bloated accounting SaaS tools.
+
+<Figure
+  image={FirstImage}
+  alt="1099 Cash-Basis Tax and Income Dashboard"
+  caption="1099 Cash-Basis Tax and Income Dashboard"
+/>
+
+This project is built as a full-stack TypeScript monorepo using TanStack Start, Hono, Drizzle ORM, and Turso. It runs offline against local SQLite or deploys seamlessly to Netlify with Netlify Functions and Netlify Blobs.
+
+## Features
+
+- **1099 Cash-Basis Tax & Income Dashboard**: Tracks total billed, collected gross income (recognized by paid date), deductible Schedule C expenses, net taxable profit, and safe-to-spend earnings using integer-cent and basis-point math, grouped into IRS 1040-ES quarterly windows (Q1 - Q4) with [Recharts](https://recharts.org/) visualizations.
+- **Automated Google Docs to PDF Pipeline**: Populates a styled Google Docs invoice template via the Google Docs and Drive APIs, exports a PDF to local disk or [Netlify Blobs](https://docs.netlify.com/blobs/overview/), streams it directly in the browser, and restores template placeholders using recursive structural document coordinates.
+- **Hourly & Flat-Rate Invoicing with Reusable Presets**: Supports hourly and flat-rate billing, dynamic overdue tracking, sequential INV-YYYY-NNNN numbering, and cascading payment instructions and payment terms presets (`{{DAYS}}`, `{{DUE_DATE}}`) from global settings to individual clients and invoices.
+- **Schedule C Expense Tracking & CSV Export**: Logs deductible business expenses with percentage-based business-use splits and exports accountant-ready year-end Schedule C CSV reports.
+- **End-to-End Type Safety & Single-Owner Auth**: Powered by single-source Drizzle ORM and [Zod](https://zod.dev/) schemas, an OpenAPIHono backend with Scalar API docs, a typed Hono RPC client prefetched via TanStack Start SSR loaders, and [Better Auth](https://www.better-auth.com/) session security.
+
+<Figure
+  image={SecondImage}
+  alt="Invoice Ledger and Automated PDF Generation"
+  caption="Invoice Ledger and Automated PDF Generation"
+/>
+
+<Figure image={ThirdImage} alt="Schedule C Deductible Expense Ledger" caption="Schedule C Deductible Expense Ledger" />
+
+## Built with
+
+- [TypeScript](https://www.typescriptlang.org/)
+- [React](https://reactjs.org/)
+- [TanStack](https://tanstack.com/)
+- [Hono](https://hone.dev/)
+- [Drizzle ORM](https://orm.drizzle.team/)
+- [Turso](https://turso.tech/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Better Auth](https://www.better-auth.com/)
+- [Netlify](https://netlify.com/)
