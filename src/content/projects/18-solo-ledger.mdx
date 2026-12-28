@@ -26,6 +26,7 @@ This project is built as a full-stack TypeScript monorepo using TanStack Start, 
 
 - **1099 Cash-Basis Tax & Income Dashboard**: Tracks total billed, collected gross income (recognized by paid date), deductible Schedule C expenses, net taxable profit, and safe-to-spend earnings using integer-cent and basis-point math, grouped into IRS 1040-ES quarterly windows (Q1 - Q4) with [Recharts](https://recharts.org/) visualizations.
 - **Automated Google Docs to PDF Pipeline**: Populates a styled Google Docs invoice template via the Google Docs and Drive APIs, exports a PDF to local disk or [Netlify Blobs](https://docs.netlify.com/blobs/overview/), streams it directly in the browser, and restores template placeholders using recursive structural document coordinates.
+- **Direct Email Delivery & Overdue Reminders:** Sends invoices with attached PDFs directly to clients via [Resend](https://resend.com), transitions drafts to sent automatically, dispatches one-click overdue payment nudges, and tracks delivery timestamps alongside custom cash-basis pay dates.
 - **Hourly & Flat-Rate Invoicing with Reusable Presets**: Supports hourly and flat-rate billing, dynamic overdue tracking, sequential INV-YYYY-NNNN numbering, and cascading payment instructions and payment terms presets (`{{DAYS}}`, `{{DUE_DATE}}`) from global settings to individual clients and invoices.
 - **Schedule C Expense Tracking & CSV Export**: Logs deductible business expenses with percentage-based business-use splits and exports accountant-ready year-end Schedule C CSV reports.
 - **End-to-End Type Safety & Single-Owner Auth**: Powered by single-source Drizzle ORM and [Zod](https://zod.dev/) schemas, an OpenAPIHono backend with Scalar API docs, a typed Hono RPC client prefetched via TanStack Start SSR loaders, and [Better Auth](https://www.better-auth.com/) session security.
@@ -48,4 +49,5 @@ This project is built as a full-stack TypeScript monorepo using TanStack Start, 
 - [Turso](https://turso.tech/)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [Better Auth](https://www.better-auth.com/)
+- [Resend](https://resend.com)
 - [Netlify](https://netlify.com/)
